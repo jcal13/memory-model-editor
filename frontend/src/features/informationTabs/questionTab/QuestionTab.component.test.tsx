@@ -76,6 +76,48 @@ describe("QuestionTab component", () => {
     } finally { window.history.replaceState({}, "", "/"); }
   });
 
+  it("opens a final-state custom question editor from the Practice list", async () => {
+    (fetchService.fetchQuestionCount as jest.Mock).mockResolvedValue(2);
+    (fetchService.fetchQuestionTopics as jest.Mock).mockResolvedValue([]);
+    render(
+      <QuestionTab
+        {...baseProps}
+        questionIndex={null}
+        questionView="list"
+      />,
+    );
+
+    expect(await screen.findByText("Q1")).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: /create custom question/i }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Custom Question" }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(/final memory state questions only/i),
+    ).toBeInTheDocument();
+    const codeInput = screen.getByRole("textbox", { name: "Python code" });
+    await userEvent.clear(codeInput);
+    await userEvent.type(codeInput, "answer = 42");
+    const topicInput = screen.getByRole("textbox", { name: "Add topic" });
+    await userEvent.type(topicInput, "Recursion{enter}");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Preview Question" }),
+    );
+
+    expect(screen.getByRole("region", { name: "Question preview" })).toHaveTextContent(
+      "answer = 42",
+    );
+    expect(screen.getByRole("region", { name: "Question preview" })).toHaveTextContent(
+      "Recursion",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(await screen.findByText("Q1")).toBeInTheDocument();
+    expect(mockedFetchQuestion).not.toHaveBeenCalled();
+  });
+
   it("starts the user on the first authored checkpoint and keeps it highlighted", async () => {
     render(<QuestionTab {...baseProps} />);
 

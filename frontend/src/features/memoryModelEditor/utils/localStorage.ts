@@ -67,7 +67,8 @@ export type QuestionView =
   | "practice"
   | "prep"
   | "experiment"
-  | "stepbystep";
+  | "stepbystep"
+  | "custom";
 
 export interface UIState {
   activeTab: Tab;

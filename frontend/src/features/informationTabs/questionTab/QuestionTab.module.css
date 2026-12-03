@@ -38,6 +38,46 @@
   gap: 0.5rem;
 }
 
+.createCustomQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-bottom: 0.875rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  background: #ecfdf5;
+  color: #047857;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.createCustomQuestion:hover {
+  border-color: #34d399;
+  background: #d1fae5;
+}
+
+.createCustomQuestion:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .createCustomQuestion {
+  border-color: #065f46;
+  background: #102e27;
+  color: #6ee7b7;
+}
+
+:root[data-theme="dark"] .createCustomQuestion:hover {
+  border-color: #047857;
+  background: #164235;
+}
+
 .topicFilter {
   display: flex;
   flex-wrap: wrap;

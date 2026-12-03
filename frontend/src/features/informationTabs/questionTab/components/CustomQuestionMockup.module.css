@@ -1,0 +1,180 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  max-width: 750px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.promptInput,
+.codeInput,
+.topicInput {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.promptInput {
+  padding: 0.65rem 0.75rem;
+  resize: vertical;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.codeInput {
+  min-height: 5.2rem;
+  padding: 0.75rem;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.topicInput {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+.promptInput:focus-visible,
+.codeInput:focus-visible,
+.topicInput:focus-visible,
+.previewButton:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.topicList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.topicChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+
+.topicChip button {
+  padding: 0 0.1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+:root[data-theme="dark"] .topicChip {
+  border-color: #2d4a6a;
+  background: #1a2d3a;
+  color: #93c5fd;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cancelButton,
+.previewButton {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cancelButton {
+  flex: 1;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+}
+
+.previewButton {
+  flex: 1.4;
+  border: 0;
+  background: #10b981;
+  color: #fff;
+}
+
+.previewButton:hover {
+  background: #059669;
+}
+
+.previewButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.preview {
+  padding: 0.9rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--bg-primary);
+}
+
+.preview h2 {
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.preview pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 7px;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.preview p {
+  margin: 0.7rem 0 0;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+}
+
+.preview .topicList {
+  margin-top: 0.7rem;
+}

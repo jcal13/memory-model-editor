@@ -11,6 +11,7 @@ import {
 import { deriveAllTopics, filterQuestionIds } from "./utils/topicFilter";
 import QuestionSelector from "./components/QuestionSelector";
 import CodeBlock from "./components/CodeBlock";
+import CustomQuestionMockup from "./components/CustomQuestionMockup";
 import HelpIcon from "../../shared/components/HelpIcon";
 import styles from "./QuestionTab.module.css";
 import "prismjs/themes/prism-tomorrow.css";
@@ -37,7 +38,8 @@ type View =
   | "practice"
   | "prep"
   | "experiment"
-  | "stepbystep";
+  | "stepbystep"
+  | "custom";
 type QuestionType = "test" | "practice" | "prep" | "experiment" | "study";
 type QuestionStatus = "unattempted" | "attempted" | "completed";
 
@@ -52,6 +54,7 @@ const VALID_VIEWS: View[] = [
   "prep",
   "experiment",
   "stepbystep",
+  "custom",
 ];
 
 interface QuestionStatusMap {
@@ -735,6 +738,7 @@ export default function QuestionTab({
       return "Experiment Questions";
     }
     if (view === "list" && questionType === "study") return "Study Questions";
+    if (view === "custom") return "Custom Question";
     return "Questions";
   };
 
@@ -948,11 +952,14 @@ export default function QuestionTab({
         <div className={styles.titleRow}>
           {(view === "list" ||
             view === "question" ||
-            view === "stepbystep") && (
+            view === "stepbystep" ||
+            view === "custom") && (
             <button
               type="button"
               onClick={
-                isTutorial() ? exitTutorial : view === "list"
+                isTutorial() ? exitTutorial : view === "custom"
+                  ? () => setView("list")
+                  : view === "list"
                   ? () => { setQuestionIndex(null); setView("root"); }
                   : view === "stepbystep"
                   ? navigateStepByStepToRoot
@@ -1042,10 +1049,24 @@ export default function QuestionTab({
           </div>
         )}
 
+        {view === "custom" && (
+          <CustomQuestionMockup onCancel={() => setView("list")} />
+        )}
+
         {view === "loading" && <p className={styles.loading}>Loading...</p>}
 
         {view === "list" && (
           <>
+            {questionType === "practice" && (
+              <button
+                type="button"
+                className={styles.createCustomQuestion}
+                onClick={() => setView("custom")}
+              >
+                <span aria-hidden="true">＋</span>
+                Create Custom Question
+              </button>
+            )}
             {allTopics.length > 0 && (
               <div className={styles.topicFilter}>
                 <button

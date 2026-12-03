@@ -181,9 +181,10 @@ export function useGridLayout({
 
   /** Arrow key: move a box one cell, swapping with the box already there. */
   const move = (boxId: number, dx: number, dy: number): boolean => {
+    if (!enabled) return false; // before measuring: arrows run this on every press
     const g = geometry()?.g;
     const from = cells.current.get(boxId);
-    if (!enabled || !g || from === undefined) return false;
+    if (!g || from === undefined) return false;
     const to = stepCell(g, from, dx, dy, visibleRows.current);
     if (to === null) return true;
     const occupant = Array.from(cells.current.entries()).find(([, c]) => c === to)?.[0];

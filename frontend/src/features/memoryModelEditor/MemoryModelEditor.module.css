@@ -76,6 +76,9 @@
 }
 
 .mainContainer {
+  /* Match the top and bottom gutter across all workspace panels. */
+  padding-right: var(--workspace-edge-space);
+  box-sizing: border-box;
   display: flex;
   flex: 1;
   min-width: 0;

@@ -74,7 +74,8 @@
 .tabBody {
   background: var(--bg-primary);
   border: 1px solid var(--border-primary);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
+  clip-path: inset(0 round 10px);
   box-shadow: var(--shadow-sm);
   padding: 20px 24px;
   flex: 1;

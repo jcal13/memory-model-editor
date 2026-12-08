@@ -6,7 +6,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: var(--workspace-edge-space) 0 var(--workspace-edge-space) var(--workspace-side-space);
+  padding: var(--workspace-edge-space) 0 var(--workspace-edge-space) var(--workspace-edge-space);
   width: 100%;
   height: 100%;
   background-color: var(--bg-tertiary);
@@ -161,7 +161,8 @@
 .tabBody {
   background: var(--bg-primary);
   border: 1px solid var(--border-primary);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
+  clip-path: inset(0 round 10px);
   box-shadow: var(--shadow-sm);
   padding: 20px 24px;
   flex: 1;

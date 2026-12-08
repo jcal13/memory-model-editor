@@ -6,7 +6,7 @@ import { hasAssignment } from "./tutorialModel";
 import { isTutorial, startTutorial, workspaceStorage } from "./tutorialStorage";
 import { lessonTarget, targetBounds, placeCard } from "./tutorialTargets";
 import { assignmentRepair } from "./tutorialRepair";
-import HelpContent from "./HelpContent";
+import HelpTabs from "./HelpTabs";
 import { questionTypes } from "../informationTabs/questionTab/utils/questionLinks";
 import { inlineEditingEnabled } from "../inlineEditing/enabled";
 import { setGuideToggle } from "./guideToggle";
@@ -169,7 +169,7 @@ export default function Tutorial({ elements, correct, submissionFailed = false, 
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); setHelp(false); }
       if (event.key === "Tab" && panel) {
-        const buttons = Array.from(panel.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
+        const buttons = Array.from(panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled):not([tabindex="-1"])')).filter(button => !button.closest("[hidden]"));
         const first = buttons[0], last = buttons[buttons.length - 1];
         if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) { event.preventDefault(); last?.focus(); }
         else if (!event.shiftKey && (document.activeElement === last || document.activeElement === panel)) { event.preventDefault(); first?.focus(); }
@@ -207,7 +207,7 @@ export default function Tutorial({ elements, correct, submissionFailed = false, 
 
   return createPortal(<>
     <div className="tutorial-dock">
-      <button className="tutorial-help-button" aria-label="Help and guide" title="Help and guide" onClick={() => setHelp(true)}>?</button>
+      <button className="tutorial-help-button" aria-label="Help and guide" title="Help and guide" onClick={() => setHelp(true)}><span aria-hidden="true" className="tutorial-help-mark">?</span><span>Help &amp; Guide</span></button>
     </div>
     {active && guidance && !help && <div className="tutorial-layer">
       {!draggingBox && (rect ? <div className="tutorial-spotlight" style={rect}/> : (step === 0 || step === 7) ? <div className="tutorial-dim"/> : null)}
@@ -222,7 +222,7 @@ export default function Tutorial({ elements, correct, submissionFailed = false, 
       <div className="tutorial-help-shell">
       <div className="tutorial-help" ref={helpCard} role="dialog" aria-modal="true" aria-labelledby="memory-help-title" tabIndex={-1}>
         <div className="tutorial-heading"><h1 id="memory-help-title">Help &amp; Guide</h1><button aria-label="Close help" onClick={() => setHelp(false)}>×</button></div>
-        <HelpContent onStart={startTutorial} />
+        <HelpTabs onStart={startTutorial} />
         <button onClick={()=>setHelp(false)}>Done</button>
       </div>
       </div>

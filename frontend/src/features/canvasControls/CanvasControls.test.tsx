@@ -147,19 +147,6 @@ describe("CanvasControls help icons", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows a help icon for the practice/test mode toggle without flipping it", () => {
-    const handleModeToggle = jest.fn();
-    renderControls({ onModeToggle: handleModeToggle, isSandboxMode: true });
-    openSettingsTab();
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Help: Practice / Test Mode" })
-    );
-
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(handleModeToggle).not.toHaveBeenCalled();
-  });
-
   it("shows a help icon for the Python Tutor Style toggle", () => {
     renderControls();
     openSettingsTab();

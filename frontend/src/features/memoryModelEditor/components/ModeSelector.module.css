@@ -1,0 +1,59 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  flex-shrink: 0;
+  padding: 0 4px 8px;
+  color: var(--text-primary);
+}
+.buttons {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+.buttons button {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.buttons button[aria-pressed="true"] {
+  background: var(--accent-blue);
+  color: #fff;
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-sm);
+}
+.buttons button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+.buttons button:disabled { cursor: default; }
+.description {
+  /* Reserve the same space for either mode so the controls do not shift. */
+  width: 300px;
+  max-width: 100%;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.4;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.help {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}

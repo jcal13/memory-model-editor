@@ -1,6 +1,6 @@
 /**
  * CanvasControls component provides UI controls for the canvas.
- * Includes mode toggle, clear, download, zoom controls, and dark mode.
+ * Includes clear, download, zoom controls, and dark mode.
  */
 
 import React, { useState } from "react";
@@ -11,8 +11,6 @@ import HelpIcon from "../shared/components/HelpIcon";
 import styles from "./CanvasControls.module.css";
 
 interface CanvasControlsProps {
-  isSandboxMode?: boolean;
-  onModeToggle?: () => void;
   onClear?: () => void;
   onUndo?: () => void;
   onRedo?: () => void;
@@ -60,8 +58,6 @@ const TabButton: React.FC<{
 );
 
 export default function CanvasControls({
-  isSandboxMode = false,
-  onModeToggle,
   onClear,
   onUndo,
   onRedo,
@@ -104,7 +100,7 @@ export default function CanvasControls({
       <div className={styles.tabBody} role="tabpanel">
         <h3 className={styles.title}>
           Canvas Controls
-          <HelpIcon title="Canvas Controls" text="Tools for your canvas: Actions to undo/clear/export, View to zoom, and Settings to change modes and visual style." />
+          <HelpIcon title="Canvas Controls" text="Tools for your canvas: Actions to undo/clear/export, View to zoom, and Settings to change appearance and visual style." />
         </h3>
 
         {/* Actions Tab */}
@@ -205,27 +201,6 @@ export default function CanvasControls({
         {/* Settings Tab */}
         {activeTab === "settings" && (
           <div className={styles.tabContent}>
-            {/* Mode Toggle */}
-            {onModeToggle && (
-              <div className={styles.controlItem}>
-                <span className={styles.labelGroup}>
-                  <label className={styles.controlLabel}>
-                    {isSandboxMode ? "Practice" : "Test"}
-                  </label>
-                  <HelpIcon title="Practice / Test Mode" text="Practice mode only shows the boxes needed for the current question. Test mode gives you the full palette, simulating exam conditions. Switching modes clears the canvas." />
-                </span>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={isSandboxMode}
-                  onClick={onModeToggle}
-                  className={`${styles.toggle} ${isSandboxMode ? styles.toggleActive : ""}`}
-                >
-                  <span className={styles.toggleThumb} />
-                </button>
-              </div>
-            )}
-
             {/* Dark Mode Toggle */}
             <div className={styles.controlItem}>
               <span className={styles.labelGroup}>

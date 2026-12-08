@@ -4,6 +4,7 @@ import { uiScale } from "../shared/uiScale";
 import { maxInformationWidth, DEFAULT_INFO_PANEL_WIDTH, MIN_INFO_PANEL_WIDTH, MIN_PALETTE_WIDTH, DEFAULT_PALETTE_WIDTH, MAX_INFO_PANEL_VIEWPORT_RATIO, RESIZE_HANDLE_SIZE } from "./utils/panelSizing";
 import { normalizeQuestionCanvasData } from "./utils/questionFrames";
 import Tutorial from "../tutorial/Tutorial";
+import ModeSelector from "./components/ModeSelector";
 import { isDemoQuestion, isTutorial } from "../tutorial/tutorialStorage";
 import { workspaceStorage } from "../tutorial/tutorialStorage";
 import Canvas from "../canvas/Canvas";
@@ -48,6 +49,7 @@ export default function MemoryModelEditor({
 }: MemoryModelEditorProps) {
   const state = useMemoryModelEditorState(sandbox);
   const refs = useMemoryModelEditorRefs();
+  const [pendingPracticeMode, setPendingPracticeMode] = useState<boolean | null>(null);
   const [openEditor, setOpenEditor] = useState<
     ((element: CanvasElement) => void) | null
   >(null);
@@ -190,6 +192,16 @@ export default function MemoryModelEditor({
   };
 
   const effectiveSandboxMode = state.isSandboxMode || state.selectedQuestionType === "experiment";
+  const modeLockedReason = isTutorial()
+    ? "The guided demo uses Practice Mode. Exit the demo to switch modes."
+    : state.selectedQuestionType === "experiment"
+    ? "Experiment questions use Practice Mode. Leave the question to switch modes."
+    : undefined;
+  const requestModeChange = (practice: boolean) => {
+    if (modeLockedReason || practice === effectiveSandboxMode) return;
+    setPendingPracticeMode(practice);
+  };
+
 
   // When a question loads in practice mode, seed elementClasses with the class names
   // from the question's answer so the class selector shows them as pre-built options.
@@ -580,8 +592,6 @@ export default function MemoryModelEditor({
                     : undefined
                 }
                 isPracticeMode={effectiveSandboxMode}
-                isSandboxMode={effectiveSandboxMode}
-                onModeToggle={isTutorial() || state.selectedQuestionType === "experiment" ? undefined : () => state.setShowModeToggleModal(true)}
                 onClear={() => state.setShowClearCanvasModal(true)}
                 onUndo={undo}
                 onRedo={redo}
@@ -621,6 +631,11 @@ export default function MemoryModelEditor({
 
       <div data-tour="main-container" ref={refs.mainContainerRef} className={styles.mainContainer}>
         <div data-tour="canvas-column" className={styles.canvasColumn}>
+          <ModeSelector
+            practice={effectiveSandboxMode}
+            onSelect={requestModeChange}
+            lockedReason={modeLockedReason}
+          />
           <div data-tour="canvas" className={styles.canvasArea}>
             <Canvas
               key={state.canvasResetKey}
@@ -760,18 +775,18 @@ export default function MemoryModelEditor({
         />
       )}
 
-      {state.showModeToggleModal && (
+      {pendingPracticeMode !== null && (
         <ConfirmationModal
-          title="Switch Mode?"
-          message="Switching modes will clear the canvas. Your current work will be saved and restored if you return to this question."
+          title={`Switch to ${pendingPracticeMode ? "Practice" : "Test"} Mode?`}
+          message="Switching modes clears the canvas and undo history and returns to the question bank. The current question’s saved diagram is also cleared. Download your work first if you want to keep it."
           confirmLabel="Confirm"
           cancelLabel="Cancel"
           onConfirm={() => {
             clearCanvas();
-            state.setIsSandboxMode((prev) => !prev);
-            state.setShowModeToggleModal(false);
+            state.setIsSandboxMode(pendingPracticeMode);
+            setPendingPracticeMode(null);
           }}
-          onCancel={() => state.setShowModeToggleModal(false)}
+          onCancel={() => setPendingPracticeMode(null)}
         />
       )}
 

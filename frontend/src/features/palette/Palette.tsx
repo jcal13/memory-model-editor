@@ -76,8 +76,6 @@ interface PaletteProps {
   requiredBoxes?: BoxTypeName[];
   isPracticeMode?: boolean;
   // Canvas Controls props
-  isSandboxMode?: boolean;
-  onModeToggle?: () => void;
   onClear?: () => void;
   onUndo?: () => void;
   onRedo?: () => void;
@@ -145,8 +143,6 @@ export default function Palette({
   setActive,
   requiredBoxes,
   isPracticeMode = false,
-  isSandboxMode,
-  onModeToggle,
   onClear,
   onUndo,
   onRedo,
@@ -290,8 +286,6 @@ export default function Palette({
           style={{ height: `calc(${100 - topHeight}% - var(--resize-handle-width) * ${(100 - topHeight) / 100})` }}
         >
           <CanvasControls
-            isSandboxMode={isSandboxMode}
-            onModeToggle={onModeToggle}
             onClear={onClear}
             onUndo={onUndo}
             onRedo={onRedo}
